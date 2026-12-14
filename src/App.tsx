@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, Sparkles, Mail, Code2 } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Mail } from 'lucide-react';
 import Hero from './components/Hero';
 import Process from './components/Process';
 import Contact from './components/Contact';
@@ -305,15 +305,6 @@ function App() {
               <a href="mailto:atharvjhs2610@gmail.com" className="hero-secondary-cta">
                 <Mail size={16} className="text-[#FF5E00]" />
                 <span>Email Directly</span>
-              </a>
-              <a
-                href="https://github.com/Atharv21-ui"
-                target="_blank"
-                rel="noreferrer"
-                className="hero-secondary-cta"
-              >
-                <Code2 size={16} />
-                <span>GitHub</span>
               </a>
             </div>
 
