@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowUpRight, Sparkles, Mail, Code2 } from 'lucide-react';
 import Hero from './components/Hero';
 import Process from './components/Process';
@@ -91,6 +92,39 @@ const projects = [
 ];
 
 function App() {
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (!href) return;
+
+      e.preventDefault();
+      const lenis = (window as any).__lenis;
+
+      if (href === '#') {
+        if (lenis) {
+          lenis.scrollTo(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      const section = document.querySelector(href) as HTMLElement | null;
+      if (section) {
+        if (lenis) {
+          lenis.scrollTo(section);
+        } else {
+          section.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   return (
     <div className="portfolio-app">
       <Hero />

@@ -122,8 +122,22 @@ export default function Contact() {
                   <div style={{ width: '3rem', height: '3rem', borderRadius: '9999px', backgroundColor: 'rgba(34, 197, 94, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4ade80' }}>
                     <Check size={24} strokeWidth={3} />
                   </div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'white', margin: 0 }}>You're all set!</h3>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'white', margin: 0 }}>You&apos;re all set!</h3>
                   <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)', margin: 0 }}>Expect a reply within 24 hours.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSent(false);
+                      setName('');
+                      setEmail('');
+                      setMessage('');
+                      setSelected([]);
+                    }}
+                    className="contact-tag-btn"
+                    style={{ marginTop: '0.5rem' }}
+                  >
+                    Send Another Message
+                  </button>
                 </div>
               ) : (
                 <>
