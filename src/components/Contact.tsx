@@ -32,7 +32,7 @@ export default function Contact() {
     setSending(true);
     
     try {
-      const response = await fetch("https://formsubmit.co/ajax/atharvjhs2610@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/pixperfectdesign1@gmail.com", {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -97,7 +97,7 @@ export default function Contact() {
               and ship them as <span style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic', fontWeight: 400 }}>products</span>
             </p>
             <div className="flex flex-wrap items-center gap-3 pb-2">
-              <a href="mailto:atharvjhs2610@gmail.com" className="hero-secondary-cta">
+              <a href="mailto:pixperfectdesign1@gmail.com" className="hero-secondary-cta">
                 <Mail size={16} className="text-[#FF5E00]" />
                 <span>Email Directly</span>
               </a>
@@ -138,7 +138,7 @@ export default function Contact() {
                   <div className="contact-social-row">
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.125rem', overflow: 'hidden' }}>
                       <span style={{ fontSize: '0.65rem', color: '#6b7280', fontWeight: 600, whiteSpace: 'nowrap', textTransform: 'uppercase' }}>Drop us a line</span>
-                      <a href="mailto:atharvjhs2610@gmail.com" className="contact-email-link" style={{ fontSize: '0.8rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>atharvjhs2610@gmail.com</a>
+                      <a href="mailto:pixperfectdesign1@gmail.com" className="contact-email-link" style={{ fontSize: '0.8rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>pixperfectdesign1@gmail.com</a>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
                       <SocialBtn icon={InstagramIcon} bgClass="bg-orange-500/10" textClass="text-orange-400" href="https://instagram.com" label="Instagram" />

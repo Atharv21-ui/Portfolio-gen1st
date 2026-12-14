@@ -302,7 +302,7 @@ function App() {
                   <ArrowUpRight size={17} />
                 </span>
               </a>
-              <a href="mailto:atharvjhs2610@gmail.com" className="hero-secondary-cta">
+              <a href="mailto:pixperfectdesign1@gmail.com" className="hero-secondary-cta">
                 <Mail size={16} className="text-[#FF5E00]" />
                 <span>Email Directly</span>
               </a>
