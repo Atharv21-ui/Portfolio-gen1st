@@ -1,3 +1,4 @@
+import { ArrowUpRight, Sparkles, Mail, Code2 } from 'lucide-react';
 import Hero from './components/Hero';
 import Process from './components/Process';
 import Contact from './components/Contact';
@@ -8,73 +9,83 @@ import './index.css';
 
 const projects = [
   {
+    title: "7ven Heaven",
+    category: "Artisan Bakery · 3D & Ordering",
+    desc: "Interactive 3D bakery & cafe storefront with live menu, custom cake builder, and real-time order tracking.",
+    url: "https://rococo-mousse-659228.netlify.app/",
+    color1: "#FF003C",
+    color2: "#030305"
+  },
+  {
     title: "E-Commerce (Fashion Boutique)",
-    desc: "A full-featured modern online store experience.",
+    category: "Fashion · Online Store",
+    desc: "A full-featured modern online store experience with curated lookbooks and seamless checkout.",
     url: "https://akuma-gears-demo.netlify.app/",
     color1: "#FF5E00",
     color2: "#030305"
   },
   {
     title: "Dental",
-    desc: "Professional and clean web presence for dental care.",
+    category: "Healthcare · Clinic Booking",
+    desc: "Professional and clean web presence for modern dental care and patient appointments.",
     url: "https://dentaljhs.netlify.app/",
     color1: "#FF003C",
     color2: "#030305"
   },
   {
     title: "Interior Design",
-    desc: "Elegant portfolio for modern interior design agencies.",
+    category: "Architecture · Studio Showcase",
+    desc: "Elegant editorial portfolio for modern interior design agencies and spatial concepts.",
     url: "https://interiordesignersjhs.netlify.app/",
     color1: "#FF2A00",
     color2: "#030305"
   },
   {
     title: "Onboard Project",
-    desc: "A streamlined client onboarding platform.",
+    category: "SaaS · Client Portal",
+    desc: "A streamlined client onboarding platform designed for high-velocity teams.",
     url: "https://lewts.netlify.app/",
     color1: "#FF5E00",
     color2: "#030305"
   },
   {
     title: "Gym",
-    desc: "High-energy fitness center landing page.",
+    category: "Fitness · Membership Hub",
+    desc: "High-energy fitness center landing page engineered to convert visitors into members.",
     url: "https://gym-demo-webcreations.netlify.app/",
     color1: "#FF003C",
     color2: "#030305"
   },
   {
     title: "Restaurant",
-    desc: "Premium restaurant experience and digital menu.",
+    category: "Hospitality · Digital Menu",
+    desc: "Premium restaurant experience featuring an interactive digital menu and table reservations.",
     url: "https://luxebristo-webcreations.netlify.app/",
     color1: "#FF5E00",
     color2: "#030305"
   },
   {
     title: "Creative Portfolio",
-    desc: "Showcase of digital web creations and process.",
+    category: "Agency · Web Creations",
+    desc: "Showcase of digital web creations, interactive motion, and design process.",
     url: "https://portfolio-webcreations.netlify.app/#processare",
     color1: "#FF003C",
     color2: "#030305"
   },
   {
     title: "TSS Computer",
-    desc: "Professional computer and technology services.",
+    category: "Technology · Enterprise Services",
+    desc: "Professional computer hardware, IT solutions, and technology services portal.",
     url: "https://tsscomputer.in/",
     color1: "#FF2A00",
     color2: "#030305"
   },
   {
     title: "E-Commerce Site",
-    desc: "Modern e-commerce platform and storefront.",
+    category: "Retail · Digital Storefront",
+    desc: "Modern e-commerce platform and conversion-optimized product storefront.",
     url: "https://ecommercestoredemo-webcreations.netlify.app/",
     color1: "#FF5E00",
-    color2: "#030305"
-  },
-  {
-    title: "7ven Heaven",
-    desc: "Artisan bakery and cafe web experience.",
-    url: "https://rococo-mousse-659228.netlify.app/",
-    color1: "#FF003C",
     color2: "#030305"
   }
 ];
@@ -84,7 +95,13 @@ function App() {
     <div className="portfolio-app">
       <Hero />
       <section id="projects" className="portfolio-section" style={{ padding: '0 5vw', display: 'block' }}>
-        <h2 className="section-title" style={{ textAlign: 'center', margin: '100px 0 0 0' }}>Featured Projects</h2>
+        <div className="projects-header">
+          <span className="projects-eyebrow">Selected Works · 10 Live Deployments</span>
+          <h2 className="section-title">Featured Projects</h2>
+          <p className="projects-subtitle">
+            Every project below is live and deployed. Launch any site directly or hover/tap a card to preview.
+          </p>
+        </div>
         <ScrollStack
           useWindowScroll={true}
           itemDistance={50}
@@ -102,42 +119,67 @@ function App() {
               <PixelTransition
                 firstContent={
                   <div className="project-content">
+                    <div className="project-card-top">
+                      <span className="project-badge">
+                        <span className="project-index">0{index + 1}</span>
+                        <span>{project.category}</span>
+                      </span>
+                      <span className="project-live-pill">
+                        <span className="project-live-dot" />
+                        Live
+                      </span>
+                    </div>
                     <h3>{project.title}</h3>
                     <p>{project.desc}</p>
+                    <div className="project-card-actions">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-primary-cta"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <span>Launch Live Site</span>
+                        <ArrowUpRight size={16} />
+                      </a>
+                      <a
+                        href="#contact"
+                        className="project-secondary-cta"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <span>Build Similar</span>
+                      </a>
+                    </div>
                   </div>
                 }
                 secondContent={
                   <div className="project-content" style={{ backgroundColor: project.color1, color: project.color2 }}>
+                    <span className="project-reveal-tag" style={{ borderColor: project.color2, color: project.color2 }}>
+                      0{index + 1} · {project.category}
+                    </span>
                     <h3 style={{ background: 'none', WebkitTextFillColor: 'initial', color: project.color2 }}>
                       {project.title}
                     </h3>
-                    <a 
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ 
-                        color: project.color2, 
-                        fontWeight: 'bold', 
-                        textDecoration: 'none', 
-                        fontSize: '1.2rem',
-                        border: `2px solid ${project.color2}`,
-                        padding: '0.8rem 2rem',
-                        borderRadius: '30px',
-                        marginTop: '1.5rem',
-                        display: 'inline-block',
-                        transition: 'all 0.3s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = project.color2;
-                        e.currentTarget.style.color = project.color1;
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.color = project.color2;
-                      }}
-                    >
-                      Visit Live Site
-                    </a>
+                    <p style={{ color: project.color2, opacity: 0.85, maxWidth: '520px' }}>
+                      {project.desc}
+                    </p>
+                    <div className="project-card-actions">
+                      <a 
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-reveal-cta"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{ 
+                          backgroundColor: project.color2,
+                          color: project.color1,
+                          borderColor: project.color2
+                        }}
+                      >
+                        <span>Open Live Experience</span>
+                        <ArrowUpRight size={18} />
+                      </a>
+                    </div>
                   </div>
                 }
                 gridSize={12}
@@ -149,6 +191,21 @@ function App() {
             </ScrollStackItem>
           ))}
         </ScrollStack>
+
+        <div className="projects-bottom-cta">
+          <p className="projects-bottom-text">Want a custom website or 3D web experience built for your brand?</p>
+          <div className="projects-bottom-buttons">
+            <a href="#contact" className="hero-primary-cta">
+              <span className="relative z-10 inline-flex items-center gap-2">
+                <span>Start Your Project</span>
+                <ArrowUpRight size={18} />
+              </span>
+            </a>
+            <a href="#process" className="hero-secondary-cta">
+              <span>See How I Work</span>
+            </a>
+          </div>
+        </div>
       </section>
       
       <Process />
@@ -160,7 +217,7 @@ function App() {
           <div className="about-content-left">
 
             <span style={{ display: 'inline-block', background: 'linear-gradient(135deg,rgba(255,94,0,0.15),rgba(255,0,60,0.15))', border: '1px solid rgba(255,94,0,0.3)', borderRadius: '999px', color: '#ff9c5e', fontSize: '12px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', padding: '6px 20px', width: 'fit-content' }}>
-              Portfolio · 2025
+              Portfolio · 2026
             </span>
 
             <h2 style={{ fontSize: '72px', fontWeight: 800, lineHeight: 1.05, color: '#fff', margin: 0, fontFamily: "'Space Grotesk', sans-serif" }}>
@@ -200,6 +257,30 @@ function App() {
                   <span style={{ fontSize: '16px', color: 'rgba(255,255,255,0.75)', fontWeight: 500 }}>{item.value}</span>
                 </div>
               ))}
+            </div>
+
+            {/* About Action CTAs */}
+            <div className="about-cta-row">
+              <a href="#contact" className="hero-primary-cta">
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Sparkles size={16} />
+                  <span>Work With Me</span>
+                  <ArrowUpRight size={17} />
+                </span>
+              </a>
+              <a href="mailto:atharvjhs2610@gmail.com" className="hero-secondary-cta">
+                <Mail size={16} className="text-[#FF5E00]" />
+                <span>Email Directly</span>
+              </a>
+              <a
+                href="https://github.com/Atharv21-ui"
+                target="_blank"
+                rel="noreferrer"
+                className="hero-secondary-cta"
+              >
+                <Code2 size={16} />
+                <span>GitHub</span>
+              </a>
             </div>
 
           </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 
 const BG_IMAGE_1 = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_125121_afb71ce9-9c64-4c54-90b5-c89c0764c052.png&w=1920&q=85";
 const BG_IMAGE_2 = "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_135737_0da59642-725b-451a-997b-b0283d95a42a.png&w=1280&q=85";
@@ -123,8 +123,10 @@ export default function Hero() {
             </a>
           ))}
           
-          <a href="#contact" className="hero-nav-connect">
-            Connect
+          <a href="#contact" className="hero-nav-connect inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight size={14} />
           </a>
         </div>
 
@@ -166,9 +168,10 @@ export default function Hero() {
               <a 
                 href="#contact"
                 onClick={() => setIsMenuOpen(false)}
-                className="mt-4 bg-white text-black text-sm font-semibold px-5 py-3 rounded-full hover:bg-gray-200 transition-colors w-full text-center"
+                className="mt-4 bg-gradient-to-r from-[#FF5E00] to-[#FF003C] text-white text-sm font-semibold px-5 py-3 rounded-full hover:opacity-95 transition-all w-full text-center inline-flex items-center justify-center gap-2 shadow-lg"
               >
-                Connect
+                <span>Start a Project</span>
+                <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -247,7 +250,7 @@ export default function Hero() {
                   10<tspan fontSize="19" dy="-10">+</tspan>
                 </text>
                 <text x="18" y="22" fill="white" fillOpacity="0.8" fontSize="8.5" fontWeight="600" letterSpacing="2" className="arc-text" style={{ animationDelay: '1.2s' }}>
-                  YEARS REAL
+                  LIVE PROJECTS
                 </text>
               </g>
             </g>
@@ -265,10 +268,10 @@ export default function Hero() {
               <circle cx="0" cy="0" r="3.4" fill="white" className="arc-dot" style={{ animationDelay: '1.12s' }} />
               <g>
                 <text x="16" y="4" fill="white" fontSize="32" fontWeight="500" letterSpacing="-1" className="arc-text" style={{ animationDelay: '1.27s' }}>
-                  40<tspan fontSize="19" dy="-10">+</tspan>
+                  3<tspan fontSize="19" dy="-10">+</tspan>
                 </text>
                 <text x="18" y="22" fill="white" fillOpacity="0.8" fontSize="8.5" fontWeight="600" letterSpacing="2" className="arc-text" style={{ animationDelay: '1.42s' }}>
-                  USE FORMS
+                  YEARS CRAFTING
                 </text>
               </g>
             </g>
@@ -286,10 +289,10 @@ export default function Hero() {
               <circle cx="0" cy="0" r="3.4" fill="white" className="arc-dot" style={{ animationDelay: '1.34s' }} />
               <g>
                 <text x="16" y="4" fill="white" fontSize="32" fontWeight="500" letterSpacing="-1" className="arc-text" style={{ animationDelay: '1.49s' }}>
-                  95<tspan fontSize="19" dy="-10">%</tspan>
+                  100<tspan fontSize="19" dy="-10">%</tspan>
                 </text>
                 <text x="18" y="22" fill="white" fillOpacity="0.8" fontSize="8.5" fontWeight="600" letterSpacing="2" className="arc-text" style={{ animationDelay: '1.64s' }}>
-                  REPEAT MEMBERS
+                  BESPOKE BUILDS
                 </text>
               </g>
             </g>
@@ -299,21 +302,32 @@ export default function Hero() {
       </div>
 
       {/* Layer 5: Hero Text Block */}
-      <div className="absolute z-50 bottom-8 sm:bottom-16 md:bottom-24 left-5 right-5 sm:right-auto sm:left-8 md:left-12 sm:max-w-md pointer-events-none">
-        <p className="text-[11px] sm:text-xs font-semibold tracking-[0.12em] text-white/90 mb-3 sm:mb-4 hero-rise" style={{ animationDelay: '0.15s' }}>
-          Gateway to your <span className="italic">augmented self</span>
-        </p>
-        <h1 className="text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.06em] sm:tracking-[-0.08em] text-white mb-4 sm:mb-6 hero-rise" style={{ animationDelay: '0.3s' }}>
-          A window<br />of coming<br />enhancements
+      <div className="absolute z-50 bottom-8 sm:bottom-14 md:bottom-20 left-5 right-5 sm:right-auto sm:left-8 md:left-12 sm:max-w-lg pointer-events-none">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 mb-3 sm:mb-4 hero-rise" style={{ animationDelay: '0.15s' }}>
+          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-white/90">
+            Available for Freelance &amp; New Builds
+          </span>
+        </div>
+        <h1 className="text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.06em] sm:tracking-[-0.08em] text-white mb-4 sm:mb-5 hero-rise" style={{ animationDelay: '0.3s' }}>
+          Crafting bold<br />digital <span className="hero-gradient-text">experiences</span><br />that convert.
         </h1>
-        <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-6 sm:mb-8 hero-rise" style={{ animationDelay: '0.5s' }}>
-          A future where carbon fiber, titanium, and human instinct align. Not machine. Not human. Something wonderfully poised between.
+        <p className="text-sm sm:text-base text-white/85 leading-relaxed mb-6 sm:mb-8 hero-rise" style={{ animationDelay: '0.5s' }}>
+          Interactive 3D interfaces, high-performance storefronts, and bespoke web applications engineered for speed and impact.
         </p>
         
-        <button className="group relative overflow-hidden hero-reserve-btn hero-rise" style={{ animationDelay: '0.7s' }}>
-          <span className="relative z-10">Reserve Now</span>
-          <span className="absolute inset-0 z-0 bg-gradient-to-r from-transparent via-white/60 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
-        </button>
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 pointer-events-auto hero-rise" style={{ animationDelay: '0.7s' }}>
+          <a href="#projects" className="group relative overflow-hidden hero-primary-cta">
+            <span className="relative z-10 inline-flex items-center gap-2">
+              <span>Explore Live Work</span>
+              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </a>
+          <a href="#contact" className="hero-secondary-cta">
+            <Sparkles size={16} className="text-[#FF5E00]" />
+            <span>Start a Project</span>
+          </a>
+        </div>
       </div>
 
     </div>

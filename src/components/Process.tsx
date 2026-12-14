@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Search, PenTool, Code, CheckCircle, Rocket, HeartHandshake } from 'lucide-react';
+import { Search, PenTool, Code, CheckCircle, Rocket, HeartHandshake, ArrowUpRight, Sparkles } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import './Process.css';
 
@@ -132,6 +132,36 @@ const Process: React.FC = () => {
             ))}
           </div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="process-cta-banner"
+        >
+          <div className="process-cta-copy">
+            <span className="process-cta-kicker">
+              <Sparkles className="w-3.5 h-3.5" />
+              Fast Turnaround · Direct Collaboration
+            </span>
+            <h3 className="process-cta-title">Ready to turn your idea into a high-converting site?</h3>
+            <p className="process-cta-sub">
+              From 3D interactive hero sections to full-stack storefronts, let&apos;s map out your build in a quick discovery chat.
+            </p>
+          </div>
+          <div className="process-cta-actions">
+            <a href="#contact" className="hero-primary-cta">
+              <span className="relative z-10 inline-flex items-center gap-2">
+                <span>Book a Discovery Call</span>
+                <ArrowUpRight size={18} />
+              </span>
+            </a>
+            <a href="#projects" className="hero-secondary-cta">
+              <span>Browse Live Demos</span>
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
